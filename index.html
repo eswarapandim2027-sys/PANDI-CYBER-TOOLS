@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07111f"><title>PANDI CYBER TOOLS</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="brand-mark">P<span>CT</span></div>
+    <p class="eyebrow">SECURITY WORKSPACE</p><h1>Welcome back</h1>
+    <p class="muted">Sign in to PANDI CYBER TOOLS</p>
+    <form id="loginForm">
+      <label>Email<input id="email" type="email" placeholder="you@example.com" required></label>
+      <label>Password<input id="password" type="password" placeholder="Enter any password" minlength="4" required></label>
+      <button class="primary full">Sign in</button>
+    </form>
+    <p class="hint">Demo mode: any valid email and password (4+ characters). This is local-only authentication, not production security.</p>
+  </div>
+</div>
+<div id="app" class="app hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark small">P<span>CT</span></div><div><b>PANDI</b><small>CYBER TOOLS</small></div></div>
+    <div class="side-label">WORKSPACE</div>
+    <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+    <button class="nav" data-page="network">⌁ <span>Networking</span></button>
+    <button class="nav" data-page="security">◇ <span>Security tools</span></button>
+    <button class="nav" data-page="developer">⌘ <span>Developer tools</span></button>
+    <div class="side-bottom"><div class="user-mini"><div class="avatar">P</div><div><b id="userName">User</b><small>Local workspace</small></div></div><button id="logout" class="logout">↪ Sign out</button></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><span class="eyebrow">CYBERSECURITY WORKSPACE</span><h2 id="pageTitle">Overview</h2></div><div class="top-actions"><span class="status"><i></i> Systems ready</span><button id="themeBtn" class="icon-btn" title="Toggle theme">☼</button></div></header>
+    <section id="overviewPage" class="page">
+      <div class="hero"><div><p class="eyebrow">YOUR SECURITY TOOLKIT</p><h1>Analyze. Secure.<br><span>Stay prepared.</span></h1><p>Everyday cyber and networking utilities in one clean workspace.</p><button class="primary" data-goto="network">Explore tools ↗</button></div><div class="hero-art"><div class="orb">⌁</div><div class="orbit o1"></div><div class="orbit o2"></div><div class="chip c1">NETWORK</div><div class="chip c2">SECURITY</div></div></div>
+      <div class="stats"><div class="stat"><span>AVAILABLE TOOLS</span><b>10</b><small>Ready to use</small></div><div class="stat"><span>TOOL CATEGORIES</span><b>3</b><small>Network · Security · Dev</small></div><div class="stat"><span>SESSION</span><b class="green">ACTIVE</b><small>Local browser session</small></div></div>
+      <div class="section-head"><div><h3>Quick launch</h3><p class="muted">Choose a tool to get started.</p></div></div>
+      <div class="tool-grid">
+        <button class="tool-card" data-open="ip"><span class="tool-icon">⌁</span><b>IP & Subnet Calculator</b><small>Calculate network ranges</small></button>
+        <button class="tool-card" data-open="password"><span class="tool-icon">♧</span><b>Password Checker</b><small>Evaluate password strength</small></button>
+        <button class="tool-card" data-open="hash"><span class="tool-icon">#</span><b>SHA-256 Generator</b><small>Hash text in your browser</small></button>
+        <button class="tool-card" data-open="json"><span class="tool-icon">{ }</span><b>JSON Formatter</b><small>Validate and format JSON</small></button>
+      </div>
+      <div class="notice"><b>Use responsibly</b><span>These tools are designed for learning and authorized defensive work. Do not test systems or networks without permission.</span></div>
+    </section>
+    <section id="networkPage" class="page hidden">
+      <div class="section-head"><div><h3>Networking tools</h3><p class="muted">Practical utilities for network fundamentals and troubleshooting.</p></div></div>
+      <div class="tool-grid">
+        <article class="tool-panel" id="ipTool"><div class="panel-title"><span class="tool-icon">⌁</span><div><b>IPv4 Subnet Calculator</b><small>Network address, broadcast and usable hosts</small></div></div><label>IPv4 address / CIDR<input id="cidr" value="192.168.1.10/24"></label><button id="calcIp" class="primary">Calculate subnet</button><div id="ipResult" class="result">Enter an IPv4 address with prefix, for example 192.168.1.10/24.</div></article>
+        <article class="tool-panel"><div class="panel-title"><span class="tool-icon">⌕</span><div><b>DNS Lookup</b><small>Resolve public DNS records via DNS-over-HTTPS</small></div></div><label>Domain name<input id="dnsDomain" placeholder="example.com"></label><label>Record type<select id="dnsType"><option>A</option><option>AAAA</option><option>MX</option><option>TXT</option><option>NS</option><option>CNAME</option></select></label><button id="dnsBtn" class="primary">Lookup DNS</button><pre id="dnsResult" class="result">DNS results will appear here.</pre></article>
+      </div>
+    </section>
+    <section id="securityPage" class="page hidden">
+      <div class="section-head"><div><h3>Security tools</h3><p class="muted">Browser-based defensive and educational utilities.</p></div></div>
+      <div class="tool-grid">
+        <article class="tool-panel"><div class="panel-title"><span class="tool-icon">♧</span><div><b>Password Strength Checker</b><small>Checks length and character variety locally</small></div></div><label>Password<input id="pwInput" type="password" placeholder="Type a test password"></label><div class="meter"><i id="pwMeter"></i></div><div id="pwResult" class="result">Your password is checked locally and is never sent.</div></article>
+        <article class="tool-panel"><div class="panel-title"><span class="tool-icon">#</span><div><b>SHA-256 Hash Generator</b><small>Generate a digest using Web Crypto</small></div></div><label>Text to hash<textarea id="hashInput" rows="3" placeholder="Enter text"></textarea></label><button id="hashBtn" class="primary">Generate SHA-256</button><pre id="hashResult" class="result">SHA-256 output will appear here.</pre></article>
+        <article class="tool-panel"><div class="panel-title"><span class="tool-icon">◎</span><div><b>URL Parser</b><small>Inspect URL components safely</small></div></div><label>URL<input id="urlInput" placeholder="https://example.com/path?q=1"></label><button id="urlBtn" class="primary">Parse URL</button><pre id="urlResult" class="result">Parsed URL details will appear here.</pre></article>
+      </div>
+    </section>
+    <section id="developerPage" class="page hidden">
+      <div class="section-head"><div><h3>Developer tools</h3><p class="muted">Format, encode and decode common data.</p></div></div>
+      <div class="tool-grid">
+        <article class="tool-panel wide"><div class="panel-title"><span class="tool-icon">{ }</span><div><b>JSON Formatter & Validator</b><small>Validate JSON and make it readable</small></div></div><label>JSON input<textarea id="jsonInput" rows="7" placeholder='{"project":"PANDI CYBER TOOLS","status":"ready"}'></textarea></label><div class="button-row"><button id="formatJson" class="primary">Format JSON</button><button id="minifyJson" class="secondary">Minify</button></div><pre id="jsonResult" class="result">Formatted output will appear here.</pre></article>
+        <article class="tool-panel"><div class="panel-title"><span class="tool-icon">⇄</span><div><b>Base64 Encoder / Decoder</b><small>Convert text to and from Base64</small></div></div><label>Input<textarea id="b64Input" rows="3" placeholder="Enter text or Base64"></textarea></label><div class="button-row"><button id="b64Encode" class="primary">Encode</button><button id="b64Decode" class="secondary">Decode</button></div><pre id="b64Result" class="result">Output will appear here.</pre></article>
+      </div>
+    </section>
+    <footer>© 2026 PANDI CYBER TOOLS <span>Built for learning · Use ethically</span></footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body></html>
