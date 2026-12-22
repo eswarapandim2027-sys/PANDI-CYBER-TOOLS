@@ -1,9 +1,22 @@
 const $=id=>document.getElementById(id);
 const login=$('loginView'),app=$('app');
-function showApp(email){login.classList.add('hidden');app.classList.remove('hidden');$('userName').textContent=email.split('@')[0];}
-$('loginForm').addEventListener('submit',e=>{e.preventDefault();const email=$('email').value;sessionStorage.setItem('pct-user',email);showApp(email)});
-if(sessionStorage.getItem('pct-user'))showApp(sessionStorage.getItem('pct-user'));
-$('logout').onclick=()=>{sessionStorage.removeItem('pct-user');app.classList.add('hidden');login.classList.remove('hidden')};
+const auth=firebase.auth(), db=firebase.firestore();
+let activityUnsubscribe=null;
+function showApp(user){
+ login.classList.add('hidden');app.classList.remove('hidden');
+ $('userName').textContent=user.displayName||user.email||'User';
+ const status=document.querySelector('.status'); if(status) status.innerHTML='<i></i> Firebase connected';
+ if(activityUnsubscribe) activityUnsubscribe();
+ const feed=db.collection('users').doc(user.uid).collection('activity').orderBy('createdAt','desc').limit(1);
+ activityUnsubscribe=feed.onSnapshot(snap=>{const latest=snap.docs[0]?.data();if(latest&&$('pageTitle'))$('pageTitle').title='Last activity: '+(latest.action||'Signed in');},err=>console.warn('Activity listener:',err));
+ db.collection('users').doc(user.uid).collection('activity').add({action:'Signed in',createdAt:firebase.firestore.FieldValue.serverTimestamp()}).catch(err=>console.warn('Activity write blocked:',err));
+}
+function authError(err){$('authMessage').textContent=err.message||'Sign-in failed. Please try again.';}
+$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('authMessage').textContent='Signing in…';try{await auth.signInWithEmailAndPassword($('email').value.trim(),$('password').value);}catch(err){authError(err);}});
+$('googleLogin').onclick=async()=>{ $('authMessage').textContent='Opening Google sign-in…';try{await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());}catch(err){authError(err);} };
+$('signupBtn').onclick=async()=>{const email=$('email').value.trim(),password=$('password').value;if(!email||password.length<6){$('authMessage').textContent='Enter an email and password with at least 6 characters.';return;}$('authMessage').textContent='Creating account…';try{await auth.createUserWithEmailAndPassword(email,password);}catch(err){authError(err);}};
+auth.onAuthStateChanged(user=>{if(user)showApp(user);else{if(activityUnsubscribe)activityUnsubscribe();app.classList.add('hidden');login.classList.remove('hidden');}});
+$('logout').onclick=()=>auth.signOut();
 function page(name){document.querySelectorAll('.page').forEach(p=>p.classList.add('hidden'));$(name+'Page').classList.remove('hidden');document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.page===name));$('pageTitle').textContent=({overview:'Overview',network:'Networking tools',security:'Security tools',developer:'Developer tools'})[name];}
 document.querySelectorAll('.nav').forEach(n=>n.onclick=()=>page(n.dataset.page));
 document.querySelectorAll('[data-goto]').forEach(b=>b.onclick=()=>page(b.dataset.goto));
