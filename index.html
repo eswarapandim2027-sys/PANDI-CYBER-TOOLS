@@ -14,9 +14,11 @@
     <form id="loginForm">
       <label>Email<input id="email" type="email" placeholder="you@example.com" required></label>
       <label>Password<input id="password" type="password" placeholder="Enter any password" minlength="4" required></label>
-      <button class="primary full">Sign in</button>
+      <button id="emailSubmit" class="primary full">Sign in</button>
     </form>
-    <p class="hint">Demo mode: any valid email and password (4+ characters). This is local-only authentication, not production security.</p>
+    <button id="googleLogin" class="secondary full" type="button">Continue with Google</button>
+    <button id="signupBtn" class="secondary full" type="button">Create account</button>
+    <p id="authMessage" class="hint">Sign in with Google or your email. New users can create an account.</p>
   </div>
 </div>
 <div id="app" class="app hidden">
@@ -68,5 +70,9 @@
     <footer>© 2026 PANDI CYBER TOOLS <span>Built for learning · Use ethically</span></footer>
   </main>
 </div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-init.js"></script>
 <script src="app.js"></script>
 </body></html>
